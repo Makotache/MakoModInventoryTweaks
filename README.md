@@ -1,0 +1,2 @@
+# MakoModInventoryTweaks
+Valheim inventory mod
