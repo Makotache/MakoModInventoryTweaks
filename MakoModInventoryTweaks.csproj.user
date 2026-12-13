@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|AnyCPU'">
+    <StartAction>Program</StartAction>
+    <StartArguments>-applaunch 892970 --doorstop-enabled true --doorstop-target-assembly "C:\Users\victo\AppData\Roaming\r2modmanPlus-local\Valheim\profiles\Serv 1.0\BepInEx\core\BepInEx.Preloader.dll" --r2profile "Serv 1.0" -console</StartArguments>
+    <StartProgram>C:\Program Files %28x86%29\Steam\steam.exe</StartProgram>
+  </PropertyGroup>
+</Project>

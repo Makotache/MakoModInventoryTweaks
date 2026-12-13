@@ -1,0 +1,9 @@
+# Visual Studio
+.vs/
+
+# Compilation
+bin/
+obj/
+
+# Docu
+_Documentation/

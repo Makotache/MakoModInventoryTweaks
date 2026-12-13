@@ -1,0 +1,199 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{22CE34B4-7DC7-4BA2-992E-8A0FC616F85A}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>MakoModInventoryTweaks</RootNamespace>
+    <AssemblyName>MakoModInventoryTweaks</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <NoWarn>ide1006</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <RunPostBuildEvent>OnBuildSuccess</RunPostBuildEvent>
+  </PropertyGroup>
+  <PropertyGroup>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="0Harmony, Version=2.9.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\libs\0Harmony.dll</HintPath>
+    </Reference>
+    <Reference Include="assembly_guiutils, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\libs\assembly_guiutils.dll</HintPath>
+    </Reference>
+    <Reference Include="assembly_utils, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\libs\assembly_utils.dll</HintPath>
+    </Reference>
+    <Reference Include="assembly_valheim, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\libs\assembly_valheim.dll</HintPath>
+    </Reference>
+    <Reference Include="BepInEx, Version=5.4.22.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\libs\BepInEx.dll</HintPath>
+    </Reference>
+    <Reference Include="CPCS, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\CPCS\bin\Release\CPCS.dll</HintPath>
+    </Reference>
+    <Reference Include="CPCS_UnityEngine">
+      <HintPath>..\..\CPCS_UnityEngine\bin\Release\CPCS_UnityEngine.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Unity.TextMeshPro, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\libs\Unity.TextMeshPro.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\libs\UnityEngine.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.AssetBundleModule, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\libs\UnityEngine.AssetBundleModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\libs\UnityEngine.CoreModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.ImageConversionModule, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\libs\UnityEngine.ImageConversionModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.IMGUIModule, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\libs\UnityEngine.IMGUIModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.InputLegacyModule, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\libs\UnityEngine.InputLegacyModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.JSONSerializeModule, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\libs\UnityEngine.JSONSerializeModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.PhysicsModule, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\libs\UnityEngine.PhysicsModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.TextRenderingModule, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\libs\UnityEngine.TextRenderingModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.UI, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\libs\UnityEngine.UI.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.UIModule, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\libs\UnityEngine.UIModule.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="OtherReferences\ConfigurationManagerAttributes.cs" />
+    <Compile Include="Utils\BuildInfo.cs" />
+    <Compile Include="Patch\OctoPack\BackpackInventory_Patch.cs" />
+    <Compile Include="Patch\OctoPack\CraftingSearchView_Patch.cs" />
+    <Compile Include="Patch\OctoPack\OctoPack_Patch.cs" />
+    <Compile Include="Patch\StorageMaster\StorageWindow_Patch.cs" />
+    <Compile Include="Utils\Comparers.cs" />
+    <Compile Include="Features\SortButtons\SortButtonInventory.cs" />
+    <Compile Include="Features\SortButtons\SortButtonInventoryRoot.cs" />
+    <Compile Include="Utils\ITEnums.cs" />
+    <Compile Include="Features\InventoryFeatures.cs" />
+    <Compile Include="Utils\CPCS_MakoModIT.cs" />
+    <Compile Include="Utils\InventoryGui_MakoMod.cs" />
+    <Compile Include="Patch\Valheim\Game_Patch.cs" />
+    <Compile Include="Patch\Valheim\InventoryGui_Patch.cs" />
+    <Compile Include="Patch\Valheim\InventoryGrid_Patch.cs" />
+    <Compile Include="Core\MakoModInventoryTweaks.cs" />
+    <Compile Include="Patch\Valheim\Inventory_Patch.cs" />
+    <Compile Include="Patch\Valheim\Player_Patch.cs" />
+    <Compile Include="Patch\WrapperCompatibility.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Core\Makonfigs.cs" />
+    <Compile Include="Features\Weight.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Res\invtweaksbundle" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Res\CPCS.dll" />
+    <EmbeddedResource Include="Res\CPCS_UnityEngine.dll" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Res\MakoMod_InventoryTweaks_StorageMaster_Compat.dll" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PreBuildEvent>echo Début du déplacement des librairies CPCS
+copy "%25userprofile%25\source\repos\_Sync-MEGA-VS-User\CPCS_UnityEngine\bin\Release\CPCS_UnityEngine.dll" "%25userprofile%25\source\repos\_Sync-MEGA-VS-User\ValheimMod\MakoModInventoryTweaks\Res" /Y
+copy "%25userprofile%25\source\repos\_Sync-MEGA-VS-User\CPCS\bin\Release\CPCS.dll" "%25userprofile%25\source\repos\_Sync-MEGA-VS-User\ValheimMod\MakoModInventoryTweaks\Res" /Y
+echo Fin du déplacement des librairies CPCS
+
+echo Increment Build Version
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$(ProjectDir)IncrementVersion.ps1"</PreBuildEvent>
+  </PropertyGroup>
+  <PropertyGroup>
+    <PostBuildEvent>rem set "r2modman_profile=Serv 1.0"
+
+echo Début du déplacement du Mod
+copy "%25userprofile%25\source\repos\_Sync-MEGA-VS-User\ValheimMod\MakoModInventoryTweaks\bin\Debug\MakoModInventoryTweaks.dll" "C:\Users\victo\AppData\Roaming\r2modmanPlus-local\Valheim\profiles\test_mod\BepInEx\plugins\Mako-MakoModInventoryTweaks.dll" /Y
+copy "%25userprofile%25\source\repos\_Sync-MEGA-VS-User\ValheimMod\MakoModInventoryTweaks\bin\Debug\MakoModInventoryTweaks.dll" "C:\Users\victo\AppData\Roaming\r2modmanPlus-local\Valheim\profiles\Serv 1.0\BepInEx\plugins\MakoDev-MakoModInventoryTweaks.dll" /Y
+echo Fin du déplacement du Mod
+
+echo ============================== OK ============================== OK ============================== OK
+
+
+rem "C:\Program Files (x86)\Steam\Steam.exe" -applaunch 892970 --doorstop-enabled true --doorstop-target-assembly "C:\Users\victo\AppData\Roaming\r2modmanPlus-local\Valheim\profiles\Serv 1.0\BepInEx\core\BepInEx.Preloader.dll" --r2profile "Serv 1.0" -console
+
+rem cd "C:\Users\victo\AppData\Roaming\r2modmanPlus-local\Valheim\profiles\Serv 1.0"
+rem start "" "D:\Games\Steam\steamapps\common\Valheim\valheim.exe" -console
+</PostBuildEvent>
+  </PropertyGroup>
+</Project>
