@@ -1793,24 +1793,30 @@ namespace MakoModInventoryTweaks
             }
         }
 
+        internal static void ForgetQuickMoveTarget()
+        {
+            p_lastInventoryDifferentInventory = null;
+            p_realLastInventoryDifferentInventory = null;
+        }
+
         public static Inventory GetQuickMoveTarget(Inventory originalInventory, ItemData originalItem)
         {
             "GetQuickMoveTarget".LogWarn();
             Inventory result_targetInventory;
-
-            string itemName = originalItem.m_shared.m_name;
-
 
             //si inventaire d'origine n'est pas le joueur
             //alors on le vise
             if (!originalInventory.IsPlayerInstance())
             { return Player.m_localPlayer.GetInventory(); }
 
+            Inventory[] storage = StorageWindow_Patch.IsOpen ? StorageWindow_Patch.QuickMoveTargets().ToArray() : null;
+            Inventory last = lastInventoryDifferentInventory;
+            if (storage != null && !storage.Contains(last)) last = null;
 
             //SameType
             if (Makonfigs.currentPriorityTarget.ContainsInt16(0x_100))
             {
-                result_targetInventory = GetFirstInventoryWithMostOfItemType(originalInventory, originalItem);
+                result_targetInventory = GetFirstInventoryWithMostOfItemType(originalInventory, originalItem, storage);
                 
                 if (result_targetInventory != null)
                 { return result_targetInventory; }
@@ -1822,9 +1828,8 @@ namespace MakoModInventoryTweaks
                     //si le dernier inventaire n'est pas celui du joueur
                     //si on peux au moins mettre 1 item
                 
-                    if (lastInventoryDifferentInventory != null && !lastInventoryDifferentInventory.IsPlayerInstance()
-                        && lastInventoryDifferentInventory.CanAddItem(originalItem, 1))
-                    { return lastInventoryDifferentInventory; }
+                    if (last != null && !last.IsPlayerInstance() && last.CanAddItem(originalItem, 1))
+                    { return last; }
                 }
             }
             //Targeted
@@ -1834,14 +1839,13 @@ namespace MakoModInventoryTweaks
                 //si le dernier inventaire n'est pas celui du joueur
                 //si on peux au moins mettre 1 item
 
-                if (lastInventoryDifferentInventory != null && !lastInventoryDifferentInventory.IsPlayerInstance()
-                    && lastInventoryDifferentInventory.CanAddItem(originalItem, 1))
-                { return lastInventoryDifferentInventory; }
+                if (last != null && !last.IsPlayerInstance() && last.CanAddItem(originalItem, 1))
+                { return last; }
 
                 //SameType
                 if (Makonfigs.currentPriorityTarget.ContainsInt16(0x_010))
                 {
-                    result_targetInventory = GetFirstInventoryWithMostOfItemType(originalInventory, originalItem);
+                    result_targetInventory = GetFirstInventoryWithMostOfItemType(originalInventory, originalItem, storage);
 
                     if (result_targetInventory != null)
                     { return result_targetInventory; }
@@ -1851,8 +1855,9 @@ namespace MakoModInventoryTweaks
             //Random
             if (Makonfigs.currentPriorityTarget.ContainsInt16(0x_005))
             {
-                result_targetInventory = itemDropWhenLeftDrag_dict.Select(kvp => kvp.Key.GetInventory()).FirstOrDefault(
-                    inv => inv != Player.m_localPlayer.GetInventory() && inv != lastInventoryDifferentInventory &&
+                var targets = storage ?? itemDropWhenLeftDrag_dict.Keys.Where(grid => grid != null && grid.gameObject.activeInHierarchy).Select(grid => grid.GetInventory());
+                result_targetInventory = targets.FirstOrDefault(
+                    inv => inv != null && inv != originalInventory && inv != last &&
                     inv.CanAddItem(originalItem, 1));
 
                 return result_targetInventory;
@@ -1861,9 +1866,11 @@ namespace MakoModInventoryTweaks
             return null;
         }
 
-        private static Inventory GetFirstInventoryWithMostOfItemType(Inventory originalInventory, ItemData originalItem)
+        private static Inventory GetFirstInventoryWithMostOfItemType(Inventory originalInventory, ItemData originalItem, Inventory[] storage)
         {
-            Inventory[] allDifferentInventories = itemDropWhenRightDrag_dict.Keys.Select(grid => grid.GetInventory()).Where(inv => inv != originalInventory).Distinct().ToArray();
+            Inventory[] allDifferentInventories = storage ?? itemDropWhenRightDrag_dict.Keys
+                .Where(grid => grid != null && grid.gameObject.activeInHierarchy).Select(grid => grid.GetInventory())
+                .Where(inv => inv != null && inv != originalInventory).Distinct().ToArray();
 
             Inventory inventory_withMostItem = null;
             List<ItemData> best_listItem = null;

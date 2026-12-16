@@ -61,7 +61,6 @@ namespace MakoModInventoryTweaks
             if (Makonfigs.storageMasterIsPresent)
             {
                 Initialize();
-                StorageWindow_Patch.Load(harmony); 
             }
 
             if (Makonfigs.octoPackIsPresent)
@@ -95,7 +94,8 @@ namespace MakoModInventoryTweaks
             Type type = assembly.GetType("MakoMod_InventoryTweaks_StorageMaster_Compat.MakoMod_InventoryTweaks_StorageMaster_Compat"); 
 
             MethodInfo initialize = AccessTools.Method(type, "Initialize", new Type[] { typeof(Harmony), typeof(ManualLogSource) });
-            string version = (string)initialize.Invoke(null, new object[] { harmony });
+            string version = (string)initialize.Invoke(null, new object[] { harmony, log });
+            StorageWindow_Patch.Load(harmony, assembly);
 
             log.LogInfo("Compatibility for 'InventoryTweaks & StorageMaster' Loaded - v" + version);
         }

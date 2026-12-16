@@ -2,6 +2,7 @@
 using CPCS.Linq.System;
 using CPCS_UnityEngine.Linq.WorldObject;
 using HarmonyLib;
+using MakoModInventoryTweaks.Patch.StorageMaster;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -135,9 +136,17 @@ namespace MakoModInventoryTweaks.Patch.Valheim
             if (Input.GetKey(Makonfigs.moveKey))
             {
                 ItemData itemAt = ___m_splitItem;
-                itemAt.m_stack -= (int)inventoryGui.m_splitDialog.m_splitSlider.value;
+                int amount = (int)inventoryGui.m_splitDialog.m_splitSlider.value;
+                Inventory targetInventory = InventoryFeatures.GetQuickMoveTarget(___m_splitInventory, itemAt);
+                if (StorageWindow_Patch.IsOpen && (targetInventory == null || !targetInventory.CanAddItem(itemAt, amount)))
+                {
+                    ___m_splitItem = null;
+                    ___m_splitInventory = null;
+                    inventoryGui.HideSplitDialog();
+                    return false;
+                }
 
-                Inventory targetInventory = InventoryFeatures.GetQuickMoveTarget(___m_splitInventory, ___m_splitItem);
+                itemAt.m_stack -= amount;
 
                 //on supprime de l'inventaire le stack original si celui-ci est a 0
                 if (itemAt.m_stack <= 0)
@@ -149,7 +158,7 @@ namespace MakoModInventoryTweaks.Patch.Valheim
                 }
 
                 ItemData newItem = itemAt.Clone();
-                newItem.m_stack = (int)inventoryGui.m_splitDialog.m_splitSlider.value;
+                newItem.m_stack = amount;
 
                 Inventory fakeInventory = new Inventory("", null, 1, 1);
                 fakeInventory.AddItem(newItem);
